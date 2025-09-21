@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitive Programming Victory Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Focus -->
+    <!-- Application Structure Plan: The application is designed as an interactive dashboard with a top navigation bar to switch between a high-level 'Overview' and detailed views for each of the four 'Phases'. This structure was chosen to transform the linear text document into a more dynamic and manageable tool. The overview provides immediate, motivating insights like a visual timeline and current status, while the dedicated phase sections allow the user to focus on one stage at a time and interact with its specific goals and progress trackers. This non-linear exploration enhances usability and engagement. -->
+    <!-- Visualization & Content Choices: Timeline (Overview): Goal=Inform -> Custom HTML/CSS Flexbox timeline -> Highlight current phase -> Provides a clear, high-level map of the entire journey. Weekly Problem Progress (Phase 1): Goal=Track -> Chart.js Doughnut Chart -> Interactive user input updates chart -> More engaging and visually rewarding than static text. Topic Checklist (Phase 1): Goal=Organize/Track -> Interactive HTML checklist -> JS updates a progress bar -> Gives a tangible sense of completion for learning objectives. Navigation: Goal=Organize -> JS-powered tabs -> Hides/shows content sections -> Creates a clean, single-page app experience without page reloads. This approach turns a static plan into an interactive dashboard, with Chart.js on Canvas for data visualization. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #3f3f46;
+        }
+        .nav-btn {
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .nav-btn.active, .nav-btn:hover {
+            background-color: #4A5568;
+            color: #FFFFFF;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+        }
+        .phase-timeline-item {
+            border-left: 3px solid #CBD5E0;
+            transition: border-color 0.3s ease;
+        }
+        .phase-timeline-item.active {
+            border-left: 3px solid #48BB78;
+        }
+        .progress-bar-bg {
+            background-color: #E2E8F0;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background-color: #48BB78;
+            transition: width 0.5s ease-in-out;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 300px;
+        }
+        .time-machine-btn {
+             background: linear-gradient(45deg, #4F46E5, #818CF8);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Competitive Programming Victory Roadmap</h1>
+            <p class="mt-2 text-lg text-gray-500 italic">"The secret of getting ahead is getting started." - Mark Twain</p>
+        </header>
+
+        <nav class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
+            <button id="nav-overview" class="nav-btn active">Overview</button>
+            <button id="nav-phase1" class="nav-btn">Phase 1: CSES</button>
+            <button id="nav-phase2" class="nav-btn">Phase 2: Revision</button>
+            <button id="nav-phase3" class="nav-btn">Phase 3: USACO</button>
+            <button id="nav-phase4" class="nav-btn">Phase 4: Codeforces</button>
+        </nav>
+
+        <main>
+            <section id="overview" class="space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 card text-center">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Your 6-Month Journey</h2>
+                        <p class="text-gray-600 max-w-3xl mx-auto">This is your strategic plan to conquer competitive programming. Below is a timeline of the entire roadmap. The currently active or upcoming phase is highlighted. Use the navigation above to dive into the details for each specific phase.</p>
+                    </div>
+                    <div class="card text-center flex flex-col justify-center items-center">
+                         <h3 class="text-xl font-bold text-gray-800 mb-4">Time Machine</h3>
+                         <button id="timeMachineBtn" class="time-machine-btn text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">Start Your Journey</button>
+                         <div id="timeMachineStatus" class="mt-3 text-sm text-gray-500">
+                            <p>Status: Not Started</p>
+                         </div>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">Full Roadmap Timeline</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="phase-timeline-item p-4" data-phase-id="1" data-start="2025-09-22" data-end="2025-11-21">
+                            <p class="text-sm font-semibold text-gray-500">2 Months</p>
+                            <h4 class="text-lg font-bold text-gray-800">CSES Grinding</h4>
+                            <p class="text-gray-600 text-sm">Build a strong foundation.</p>
+                        </div>
+                        <div class="phase-timeline-item p-4" data-phase-id="2" data-start="2025-11-22" data-end="2025-12-21">
+                            <p class="text-sm font-semibold text-gray-500">1 Month</p>
+                            <h4 class="text-lg font-bold text-gray-800">Strategic Revision</h4>
+                            <p class="text-gray-600 text-sm">Reinforce CSES knowledge.</p>
+                        </div>
+                        <div class="phase-timeline-item p-4" data-phase-id="3" data-start="2025-12-22" data-end="2026-03-21">
+                            <p class="text-sm font-semibold text-gray-500">3 Months</p>
+                            <h4 class="text-lg font-bold text-gray-800">USACO Conquest</h4>
+                            <p class="text-gray-600 text-sm">Master problem patterns.</p>
+                        </div>
+                        <div class="phase-timeline-item p-4" data-phase-id="4" data-start="2026-03-22" data-end="2026-12-31">
+                            <p class="text-sm font-semibold text-gray-500">Ongoing</p>
+                            <h4 class="text-lg font-bold text-gray-800">Codeforces Arena</h4>
+                            <p class="text-gray-600 text-sm">Compete and win!</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="card" id="current-focus-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Current Focus</h3>
+                    <div id="current-focus-content" class="text-center">
+                        <p class="text-gray-600">Start the Time Machine to begin your journey!</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="phase1" class="hidden space-y-8">
+                <div class="card">
+                    <h2 class="text-2xl font-bold text-gray-800">Phase 1: CSES Grinding</h2>
+                    <p class="text-gray-500 mt-1">Duration: 2 Months (Sep 22, 2025 - Nov 21, 2025)</p>
+                    <p class="mt-4 text-gray-600">The goal of this phase is to solve the entire CSES Problem Set to build a strong foundation in core algorithms and data structures. Consistency is key here. Aim to solve a set number of problems each week and be disciplined about studying the solutions for problems you can't solve.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 card">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Strategy & Milestones</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-bold text-gray-700">Weekly Strategy</h4>
+                                <ul class="list-disc list-inside text-gray-600 mt-2 space-y-1">
+                                    <li><b>Target:</b> Solve 15-20 problems per week.</li>
+                                    <li>Attempt problems for 45-60 minutes before seeking help.</li>
+                                    <li>If stuck, study editorials to learn the concepts.</li>
+                                    <li>Re-implement solutions yourself. Keep a log of hard problems.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-700">Milestones</h4>
+                                <ul class="list-disc list-inside text-gray-600 mt-2 space-y-1">
+                                    <li><b>By Oct 21, 2025:</b> At least 50% of CSES problems solved.</li>
+                                    <li><b>By Nov 21, 2025:</b> 100% attempted, with over 90% solved.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card text-center">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Weekly Progress</h3>
+                        <div class="chart-container">
+                            <canvas id="csesProgressChart"></canvas>
+                        </div>
+                        <div class="mt-4">
+                             <label for="problemsSolved" class="block text-sm font-medium text-gray-700">Problems solved this week:</label>
+                             <div class="mt-1 flex justify-center items-center gap-2">
+                                <input type="number" id="problemsSolved" class="w-20 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" value="0" min="0" max="20">
+                                <span class="text-gray-500">/ 20</span>
+                             </div>
+                             <button id="updateProgressBtn" class="mt-3 w-full bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition-colors">Update</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">CSES Topics Checklist</h3>
+                    <div id="cses-topics-checklist" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    </div>
+                     <div class="mt-6">
+                        <p class="text-gray-600 font-medium mb-2">Topics Covered Progress</p>
+                        <div class="progress-bar-bg w-full h-4">
+                            <div id="topics-progress-bar" class="progress-bar-fill h-4" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="phase2" class="hidden card space-y-4">
+                <h2 class="text-2xl font-bold text-gray-800">Phase 2: Strategic Revision</h2>
+                <p class="text-gray-500 mt-1">Duration: 1 Month (Nov 22, 2025 - Dec 21, 2025)</p>
+                <p class="mt-4 text-gray-600">This phase is dedicated to solidifying the knowledge you gained from the CSES problem set. By re-solving difficult problems and testing your retention, you'll identify and patch any remaining weak areas in your understanding, ensuring your foundation is rock-solid for the next phase.</p>
+                <div>
+                    <h4 class="font-bold text-gray-700">Weekly Strategy</h4>
+                    <ul class="list-disc list-inside text-gray-600 mt-2 space-y-1">
+                        <li><b>Weeks 1-2:</b> Re-solve all problems you previously marked as difficult.</li>
+                        <li><b>Week 3:</b> Solve 2-3 random problems from each CSES topic to test retention.</li>
+                        <li><b>Week 4:</b> Review and practice implementing common algorithm templates from scratch (e.g., DFS, Dijkstra, Segment Tree).</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="phase3" class="hidden card space-y-4">
+                <h2 class="text-2xl font-bold text-gray-800">Phase 3: USACO Conquest</h2>
+                <p class="text-gray-500 mt-1">Duration: 3 Months (Dec 22, 2025 - Mar 21, 2026)</p>
+                <p class="mt-4 text-gray-600">Now you'll master problem-solving patterns and techniques by tackling USACO problems. The randomized approach will simulate a real contest environment, honing your ability to identify the core trick or observation in a problem, which is a critical skill in competitive programming.</p>
+                <div>
+                    <h4 class="font-bold text-gray-700">Strategy & Milestones</h4>
+                    <ul class="list-disc list-inside text-gray-600 mt-2 space-y-1">
+                        <li><b>Practice Randomly:</b> Solve problems from past contests without knowing the topic.</li>
+                        <li><b>Climb Divisions:</b> Start with Bronze/Silver and quickly progress to Gold/Platinum.</li>
+                        <li><b>Focus on Quality:</b> Understand the main observation behind each problem.</li>
+                        <li><b>Simulate Contests:</b> Do a weekly 3-4 hour virtual contest with past USACO problems.</li>
+                        <li><b>Milestone (Jan 21, 2026):</b> Comfortably solving most Silver and easy Gold problems.</li>
+                        <li><b>Milestone (Mar 21, 2026):</b> High success rate with Gold and Platinum problems.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="phase4" class="hidden card space-y-4">
+                <h2 class="text-2xl font-bold text-gray-800">Phase 4: Enter the Arena: Codeforces</h2>
+                <p class="text-gray-500 mt-1">Duration: Ongoing (Starts Mar 22, 2026)</p>
+                <p class="mt-4 text-gray-600">With a strong foundation and sharp problem-solving skills, it's time to compete. Regular participation, diligent upsolving, and performance analysis on Codeforces will be your path to achieving a high rating and reaching your ultimate competitive programming goals.</p>
+                 <div>
+                    <h4 class="font-bold text-gray-700">Strategy</h4>
+                    <ul class="list-disc list-inside text-gray-600 mt-2 space-y-1">
+                        <li>Participate in every Div. 2 and Div. 3 contest possible.</li>
+                        <li><b>Upsolve:</b> After each contest, solve the problems you couldn't solve during the time limit.</li>
+                        <li>Analyze your performance to identify mistakes and areas for improvement.</li>
+                        <li>Continue practicing problems within your rating range.</li>
+                        <li><b>Long-term Goal:</b> Reach Candidate Master (Purple) and beyond!</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+    </div>
+    
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+        let app;
+        let auth;
+        let db;
+        let userId;
+        let userDocRef;
+        let timeMachineStartTime = null;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const sections = {
+                overview: document.getElementById('overview'),
+                phase1: document.getElementById('phase1'),
+                phase2: document.getElementById('phase2'),
+                phase3: document.getElementById('phase3'),
+                phase4: document.getElementById('phase4'),
+            };
+
+            const navButtons = {
+                overview: document.getElementById('nav-overview'),
+                phase1: document.getElementById('nav-phase1'),
+                phase2: document.getElementById('nav-phase2'),
+                phase3: document.getElementById('nav-phase3'),
+                phase4: document.getElementById('nav-phase4'),
+            };
+            
+            const csesTopics = [
+                'Introductory Problems', 'Sorting and Searching', 'Dynamic Programming',
+                'Graph Algorithms', 'Range Queries', 'Tree Algorithms',
+                'Mathematics', 'String Algorithms', 'Geometry'
+            ];
+            
+            const phaseData = [
+                { id: 1, name: 'CSES Grinding', start: '2025-09-22', end: '2025-11-21' },
+                { id: 2, name: 'Strategic Revision', start: '2025-11-22', end: '2025-12-21' },
+                { id: 3, name: 'USACO Conquest', start: '2025-12-22', end: '2026-03-21' },
+                { id: 4, name: 'Codeforces Arena', start: '2026-03-22', end: '2026-12-31' },
+            ];
+
+            let csesProgressChart;
+
+            function switchView(view) {
+                Object.values(sections).forEach(section => section.classList.add('hidden'));
+                Object.values(navButtons).forEach(button => button.classList.remove('active'));
+                
+                sections[view].classList.remove('hidden');
+                navButtons[view].classList.add('active');
+            }
+
+            Object.keys(navButtons).forEach(key => {
+                navButtons[key].addEventListener('click', () => switchView(key));
+            });
+
+            function createCsesTopicsChecklist() {
+                const container = document.getElementById('cses-topics-checklist');
+                container.innerHTML = '';
+                csesTopics.forEach(topic => {
+                    const div = document.createElement('div');
+                    div.className = 'flex items-center';
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    const topicId = topic.replace(/\s+/g, '');
+                    checkbox.id = topicId;
+                    checkbox.name = topic;
+                    checkbox.className = 'h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500';
+                    checkbox.addEventListener('change', () => updateTopicsProgress(true));
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = checkbox.id;
+                    label.textContent = topic;
+                    label.className = 'ml-2 block text-sm text-gray-700';
+                    
+                    div.appendChild(checkbox);
+                    div.appendChild(label);
+                    container.appendChild(div);
+                });
+            }
+            
+            async function updateTopicsProgress(save = false) {
+                if (!userDocRef) return;
+                const checkboxes = document.querySelectorAll('#cses-topics-checklist input[type="checkbox"]');
+                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+                const totalTopics = csesTopics.length;
+                const percentage = totalTopics > 0 ? (checkedCount / totalTopics) * 100 : 0;
+                
+                const progressBar = document.getElementById('topics-progress-bar');
+                progressBar.style.width = `${percentage}%`;
+
+                if (save) {
+                    const checkedTopics = {};
+                    checkboxes.forEach(cb => {
+                        checkedTopics[cb.id] = cb.checked;
+                    });
+                    await setDoc(userDocRef, { csesTopics: checkedTopics }, { merge: true });
+                }
+            }
+            
+            function createCsesProgressChart(solved = 0) {
+                const ctx = document.getElementById('csesProgressChart').getContext('2d');
+                const target = 20;
+                const remaining = Math.max(0, target - solved);
+                
+                if (csesProgressChart) csesProgressChart.destroy();
+
+                csesProgressChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: { labels: ['Solved', 'Remaining'], datasets: [{ data: [solved, remaining], backgroundColor: ['#48BB78', '#E2E8F0'], borderColor: ['#FFFFFF'], borderWidth: 2 }] },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false }, tooltip: { enabled: true } }, animation: { animateScale: true, animateRotate: true } }
+                });
+            }
+
+            async function updateWeeklyProgress() {
+                if (!userDocRef) return;
+                const solvedInput = document.getElementById('problemsSolved');
+                let solvedValue = parseInt(solvedInput.value, 10);
+                if (isNaN(solvedValue) || solvedValue < 0) solvedValue = 0;
+                if (solvedValue > 20) solvedValue = 20;
+                solvedInput.value = solvedValue;
+                createCsesProgressChart(solvedValue);
+                await setDoc(userDocRef, { csesWeeklyProgress: solvedValue }, { merge: true });
+            }
+            
+            function getEffectiveDate() {
+                if (!timeMachineStartTime) {
+                    return null;
+                }
+                const planStartDate = new Date('2025-09-22T00:00:00+06:00');
+                const now = new Date();
+                const elapsedMilliseconds = now.getTime() - timeMachineStartTime.getTime();
+                const effectiveDate = new Date(planStartDate.getTime() + elapsedMilliseconds);
+                return effectiveDate;
+            }
+
+            function updateCurrentFocus() {
+                const effectiveDate = getEffectiveDate();
+                const focusContent = document.getElementById('current-focus-content');
+                const timelineItems = document.querySelectorAll('.phase-timeline-item');
+                
+                timelineItems.forEach(item => item.classList.remove('active'));
+
+                if (!effectiveDate) {
+                    focusContent.innerHTML = `<p class="text-gray-600">Start the Time Machine to begin your journey!</p>`;
+                    return;
+                }
+                
+                let currentPhase = null;
+                for (const phase of phaseData) {
+                    const startDate = new Date(phase.start);
+                    const endDate = new Date(phase.end);
+                    endDate.setHours(23, 59, 59);
+                    if (effectiveDate >= startDate && effectiveDate <= endDate) {
+                        currentPhase = phase;
+                        break;
+                    }
+                }
+                
+                let upcomingPhase = phaseData.find(p => new Date(p.start) > effectiveDate);
+
+                if (currentPhase) {
+                    focusContent.innerHTML = `<h4 class="text-2xl font-bold text-green-600">${currentPhase.name}</h4><p class="text-gray-600 mt-1">This phase is currently active. Keep up the great work!</p><button onclick="document.getElementById('nav-phase${currentPhase.id}').click()" class="mt-4 bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">Go to Phase ${currentPhase.id}</button>`;
+                    document.querySelector(`.phase-timeline-item[data-phase-id='${currentPhase.id}']`)?.classList.add('active');
+                } else if (upcomingPhase) {
+                    focusContent.innerHTML = `<h4 class="text-2xl font-bold text-blue-600">${upcomingPhase.name}</h4><p class="text-gray-600 mt-1">This is your next challenge. Get ready!</p><button onclick="document.getElementById('nav-phase${upcomingPhase.id}').click()" class="mt-4 bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">View Phase ${upcomingPhase.id}</button>`;
+                     document.querySelector(`.phase-timeline-item[data-phase-id='${upcomingPhase.id}']`)?.classList.add('active');
+                } else {
+                     focusContent.innerHTML = `<h4 class="text-2xl font-bold text-gray-800">Plan Complete!</h4><p class="text-gray-600 mt-1">Congratulations on completing your roadmap!</p>`;
+                }
+            }
+            
+            async function startTimeMachine() {
+                if (!userDocRef) return;
+                const now = new Date();
+                await setDoc(userDocRef, { timeMachineStartTime: now }, { merge: true });
+                document.getElementById('timeMachineBtn').disabled = true;
+            }
+            
+            function updateTimeMachineUI(startTime) {
+                const statusDiv = document.getElementById('timeMachineStatus');
+                const btn = document.getElementById('timeMachineBtn');
+                if (startTime) {
+                    timeMachineStartTime = startTime.toDate();
+                    const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+                    statusDiv.innerHTML = `<p><b>Started:</b> ${timeMachineStartTime.toLocaleDateString('en-US', options)}</p>
+                                         <p><b>Effective Date:</b> <span id="effectiveDateDisplay"></span></p>`;
+                    btn.textContent = 'Journey Started!';
+                    btn.disabled = true;
+                    setInterval(() => {
+                        const effectiveDate = getEffectiveDate();
+                        if(effectiveDate) {
+                           document.getElementById('effectiveDateDisplay').textContent = effectiveDate.toLocaleDateString('en-US', options);
+                           updateCurrentFocus();
+                        }
+                    }, 1000);
+                } else {
+                    statusDiv.innerHTML = `<p>Status: Not Started</p>`;
+                    btn.disabled = false;
+                }
+                updateCurrentFocus();
+            }
+
+            function loadProgress(data) {
+                const solvedProblems = data.csesWeeklyProgress || 0;
+                document.getElementById('problemsSolved').value = solvedProblems;
+                createCsesProgressChart(solvedProblems);
+
+                const checkedTopics = data.csesTopics || {};
+                const checkboxes = document.querySelectorAll('#cses-topics-checklist input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    if (checkedTopics[cb.id]) {
+                        cb.checked = true;
+                    }
+                });
+                updateTopicsProgress(false);
+                
+                updateTimeMachineUI(data.timeMachineStartTime || null);
+            }
+            
+            async function initializeFirebaseAndAuth() {
+                if (!firebaseConfig.apiKey) {
+                    console.error("Firebase configuration is missing or invalid.");
+                    return;
+                }
+
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch(error) {
+                    console.error("Authentication failed: ", error);
+                }
+
+                onAuthStateChanged(auth, user => {
+                    if (user) {
+                        userId = user.uid;
+                        userDocRef = doc(db, 'artifacts', appId, 'users', userId, 'progress', 'data');
+                        
+                        onSnapshot(userDocRef, (docSnap) => {
+                            if (docSnap.exists()) {
+                                loadProgress(docSnap.data());
+                            } else {
+                               loadProgress({});
+                            }
+                        });
+
+                    } else {
+                        console.log("User is not signed in.");
+                        userId = null;
+                        userDocRef = null;
+                    }
+                });
+            }
+
+            // Initialize App
+            initializeFirebaseAndAuth();
+
+            // Setup UI
+            createCsesTopicsChecklist();
+            document.getElementById('updateProgressBtn').addEventListener('click', updateWeeklyProgress);
+            document.getElementById('timeMachineBtn').addEventListener('click', startTimeMachine);
+            switchView('overview');
+        });
+    </script>
+</body>
+</html>
+
